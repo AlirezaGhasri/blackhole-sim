@@ -5,7 +5,7 @@ An interactive, real-time 3D black hole simulation running directly in your web 
 ### **[Launch Live Simulation](https://alirezaghasri.github.io/blackhole-sim/)**
 
 
-![Black Hole Ray Tracer Preview](Captur.PNG)
+![Black Hole Ray Tracer Preview](Capture.PNG)
 
 ---
 
