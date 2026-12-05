@@ -11,9 +11,9 @@ An interactive, real-time 3D spinning black hole simulation powered by **exact K
 
 *(If your notebook is hosted on Google Drive instead of this repository, replace the badge URL above with your Google Colab share link.)*
 
-![Kerr Black Hole Ray Tracer Preview](preview.png)
-![Kerr Black Hole Ray Tracer Preview](preview.png)
-![Kerr Black Hole Ray Tracer Preview](preview.png)
+![Kerr Black Hole Ray Tracer Preview](2.PNG)
+![Kerr Black Hole Ray Tracer Preview](4.PNG)
+![Kerr Black Hole Ray Tracer Preview](3.PNG)
 ![Kerr Black Hole Ray Tracer Preview](preview.png)
 ---
 
