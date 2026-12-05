@@ -1,24 +1,53 @@
-# Relativistic Black Hole Ray Tracer
+# Kerr General Relativistic Black Hole Ray Tracer
 
-An interactive, real-time 3D black hole simulation running directly in your web browser via **WebGL2**. Fly freely around a spinning black hole in first person, watch nearby spiral galaxies warp into Einstein rings, and explore how extreme gravity bends light and slows down time.
+An interactive, real-time 3D spinning black hole simulation powered by **exact Kerr-Schild General Relativity** and **WebGL2**. Explore curved spacetime in first person on a laptop or phone, watch nearby spiral galaxies stretch into Einstein rings, and see how extreme gravity bends light and slows down time.
 
-### **[Launch Live Simulation](https://alirezaghasri.github.io/blackhole-sim/)**
+### Run the Simulation (No Local Setup Required)
 
+* **Web App (Instant Browser Launch):** **[Launch Live on GitHub Pages](https://alirezaghasri.github.io/blackhole-sim/)**
+* **Phone / No Local System (Google Colab):** Tap the badge below to launch the touch-friendly notebook directly in Google Colab—just tap **Play** on the cell, no PC or installation needed.
 
-![Black Hole Ray Tracer Preview](Capture.PNG)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AlirezaGhasri/blackhole-sim/blob/main/Kerr_Black_Hole_Simulation.ipynb)
+
+*(If your notebook is hosted on Google Drive instead of this repository, replace the badge URL above with your Google Colab share link.)*
+
+![Kerr Black Hole Ray Tracer Preview](preview.png)
 
 ---
 
 ## Key Features
-* **Real-Time Gravitational Lensing:** Traces light rays through curved spacetime using 4th-order Runge-Kutta (RK4) geodesic integration.
-* **Volumetric Accretion Disk:** Procedurally generated, swirling plasma with relativistic Doppler beaming and blackbody color temperature.
-* **Lensed Galaxies & Starfield:** Three procedural 3D spiral galaxies and a multi-layered starfield that distort into gravitational arcs and Einstein rings as you orbit.
-* **Customizable Ray Palettes:** Switch live between Realistic Blackbody, Quasar Cyan/Violet, Crimson Nova, Emerald Plasma, or a Custom Color Picker.
-* **Adaptive Hardware Tuning:** Automatically detects your GPU and system tier at startup to balance visual quality and smooth frame rates.
+
+* **Exact Kerr-Schild Geodesic Integration:** Traces light rays backward in time through spinning Kerr spacetime ($G = c = M = 1$) using 4th-order Runge-Kutta (RK4) integration of Hamilton's equations—producing a perfectly symmetric circular shadow at $a = 0$ and the true D-shaped frame-dragged shadow as spin approaches $a/M \to \pm 0.99$.
+* **Relativistic Accretion Disk:** Analytically intersects the equatorial midplane to resolve crisp primary, secondary, and higher-order photon rings with zero stepping artifacts. The inner disk edge dynamically tracks the exact **ISCO radius** $r_{\text{ISCO}}(a)$, shaded with a Novikov-Thorne thermal profile and exact relativistic frequency shift $g$.
+* **Deep-Space Skybox & Lensed Galaxies:** Three procedural 3D spiral galaxies, a dusty Milky Way plane, and multi-scale spectral stars that distort into gravitational arcs and Einstein rings as you orbit.
+* **Phone & Low-Spec Friendly:** Automatically detects mobile, integrated, or discrete GPUs at startup to tune resolution scale and ray-marching steps, with full multi-touch orbit and pinch-to-zoom controls in Google Colab.
+* **Custom Optics & Soundtrack:** Switch live between Planck Blackbody, Quasar Cyan/Violet, Crimson Nova, Emerald Plasma, or a Custom Tint, with HDR bloom glow and optional background music support.
+
+---
+
+## Running on Your Phone via Google Colab
+
+If you do not have a desktop computer or local coding environment, use the **Open in Colab** badge at the top of this page:
+
+1. Tap **Open in Colab** on your phone (or any browser).
+2. Tap the **Play** button on the simulation form (keep the runtime on standard **CPU**—the WebGL2 ray tracer runs on your phone's GPU, so you will not hit Colab GPU quota limits).
+3. Drag with **one finger** to orbit the black hole, **pinch with two fingers** to zoom closer to the event horizon, and tap **Controls** in the top-right corner to adjust spin, colors, or bloom.
 
 ---
 
 ## Controls & Help
+
+### Phone / Touch Controls (Colab & Mobile)
+
+| Gesture / Button | Action |
+| :--- | :--- |
+| **1-Finger Drag** | Orbit around the black hole (or look around in Free Flight mode) |
+| **2-Finger Pinch** | Zoom closer to or farther from the event horizon |
+| **Controls Button** | Open or collapse the physics & palette menu |
+| **Auto-Orbit** | Hands-free cinematic orbit |
+| **Save PNG** | Download a clean snapshot of the viewport |
+
+### Desktop Controls (PC / Laptop)
 
 | Input | Action |
 | :--- | :--- |
@@ -26,37 +55,36 @@ An interactive, real-time 3D black hole simulation running directly in your web 
 | **Space / E** | Move vertically up |
 | **Shift / Q** | Move vertically down |
 | **Mouse Drag** or **FPS Mouse** | Look around in 360 degrees |
-| **Mouse Scroll** | Increase or decrease flight speed |
-| **Auto-Orbit** | Hands-free cinematic orbit around the black hole |
+| **Mouse Scroll** | Adjust flight speed (or zoom in Orbit mode) |
 | **R** | Reset camera to starting position |
 | **H** | Hide / show all menus for clean screenshots |
 
 **Troubleshooting:**
-* **Low FPS?** Lower the **Res Scale** and **Ray Steps** sliders in the top-right panel.
-* **Blank screen or WebGL2 error?** Make sure **Hardware Acceleration** is enabled in your browser settings, and try opening the link in Chrome, Edge, or Firefox.
+* **Low FPS on a phone or older laptop?** Open the controls menu and lower **Res Scale** (e.g., `0.50`) and **Ray Steps** (e.g., `120–150`).
+* **Blank screen or WebGL2 error?** Enable **Hardware / Graphics Acceleration** in your browser settings (`chrome://settings/system` or `edge://settings/system`) and reload.
 
 ---
 
 ## The Physics Behind It (No Physics Degree Required)
 
-A black hole is a region of space where gravity is so strong that it curves the fabric of spacetime itself. Because light always follows the straightest possible path through spacetime, extreme curvature forces light to bend like a lens.
+A black hole packs so much mass into a small region that it warps the fabric of spacetime itself. Because light always travels along the straightest possible path through curved spacetime (a *null geodesic*), gravity bends light rays like an invisible glass lens.
 
-* **Why does the glowing ring wrap over the top and bottom?**
-  The accretion disk is actually flat, like Saturn's rings. You are seeing the *back* of the disk behind the black hole: gravity bends light coming from the far side up and over the top (and down underneath the bottom) directly toward your eyes.
+* **Why does the glowing disk wrap over the top and bottom?**
+  The accretion disk is actually flat like Saturn's rings. You are seeing the *back* of the disk behind the black hole: gravity bends light from the far side up and over the top (and down underneath the bottom) directly toward your camera.
 * **Why is one side brighter and bluer than the other?**
-  This is **Relativistic Doppler Beaming**. The superheated gas orbits the black hole at a huge fraction of the speed of light. Gas whipping *toward* you has its light waves compressed (appearing brighter and shifted toward blue/white), while gas moving *away* from you has its light stretched (appearing dimmer and redder).
-* **What is the dark circle in the center?**
-  That is the **black hole shadow**, bordered by the **photon sphere**—a razor-thin region where light can actually orbit the black hole in circles before escaping or falling past the **event horizon** (the point of no return).
-* **What is the "Time Dilation ($\gamma^{-1}$)" number in the HUD?**
-  According to Einstein's General Relativity, strong gravity slows down time. Far away from the black hole, $\gamma^{-1}$ is close to `1.0000` (normal time). As you fly closer to the event horizon, that number drops toward `0`—meaning your clock ticks much slower than a clock far away in space.
+  This is **Relativistic Doppler Beaming**. Superheated plasma orbits at a substantial fraction of the speed of light. Gas whipping *toward* you has its light waves compressed (appearing hotter, bluer, and much brighter), while gas moving *away* from you has its light stretched (appearing dimmer and redder).
+* **What changes when you drag the Spin ($a/M$) slider?**
+  At `Spin = 0.00` (a non-rotating Schwarzschild black hole), the shadow is a perfect circle and the closest stable orbit (**ISCO**) sits at $6\,M$. As you spin the black hole up toward `+0.99`, spacetime itself gets dragged around with it (*frame-dragging*): the event horizon shrinks, the accretion disk pulls dramatically closer to the hole, and the shadow flattens slightly on the approaching side into a D-shape.
+* **What is the "Lapse ($\alpha$)" number in the HUD?**
+  Strong gravity slows down time. Far from the black hole, $\alpha$ is close to `1.0000` (normal clock rate). As you fly toward the event horizon, $\alpha$ drops toward `0`—meaning time runs noticeably slower at your ship than for an observer far away.
 
 ---
 
 ## Rendering Pipeline
 
-Because everything runs on your GPU inside a single HTML file, no external textures or servers are needed. Every frame passes through four stages:
+Every frame executes directly on the device's GPU with zero external textures:
 
-1. **Hardware Auto-Detection (JavaScript):** Inspects the WebGL2 GPU renderer, CPU thread count, and screen resolution to pick a safe starting profile (`LOW`, `MEDIUM`, or `HIGH`).
-2. **Geodesic Ray Marching (Pass 1 — Fragment Shader):** Fires one virtual light ray per pixel and bends it step-by-step using RK4 integration of the Schwarzschild null geodesic equation ($\ddot{\mathbf{r}} = -\frac{3}{2} R_s h^2 \mathbf{r} / r^5$) plus a Kerr frame-dragging term. Along the path, it accumulates volumetric plasma from the accretion disk and samples the procedural galaxies/starfield if the ray escapes.
-3. **Separable Bloom Glow (Passes 2 & 3):** Extracts the brightest pixels from the accretion disk and photon ring, then blurs them horizontally and vertically at half resolution.
-4. **Filmic Composite (Pass 4):** Combines the sharp ray-traced scene with the soft bloom glow, applies ACES filmic tone mapping (preventing bright plasma from clipping to flat white), and outputs the final frame.
+1. **Hardware Auto-Detection (JavaScript):** Reads the WebGL2 renderer, thread count, and viewport size at startup to pick a safe starting profile (`MOBILE`, `LOW`, `MEDIUM`, or `HIGH`) and checks for 16-bit floating-point HDR framebuffer support (`RGBA16F` with automatic `RGBA8` fallback).
+2. **Curved-Spacetime Ray Initialization & Geodesic Integration (Pass 1 — Fragment Shader):** Orthonormalizes the camera triad against the curved spatial Kerr-Schild metric $\gamma_{ij} = \delta_{ij} + 2H l_i l_j$ and integrates exact null geodesics via RK4, analytically intersecting the $z = 0$ equatorial accretion disk and sampling the procedural galaxies/starfield on escape.
+3. **Separable Bloom Glow (Passes 2 & 3):** Extracts high-luminance plasma from the disk and photon ring and applies horizontal and vertical Gaussian blur passes at half resolution.
+4. **ACES Filmic Composite (Pass 4):** Merges the sharp ray-traced HDR scene with the bloom halo, applies ACES filmic tone mapping and subtle lens vignette, and gamma-corrects to display sRGB.
