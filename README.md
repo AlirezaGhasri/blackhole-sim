@@ -3,9 +3,9 @@
 An interactive, real-time 3D black hole simulation running directly in your web browser via **WebGL2**. Fly freely around a spinning black hole in first person, watch nearby spiral galaxies warp into Einstein rings, and explore how extreme gravity bends light and slows down time.
 
 ### **[Launch Live Simulation](https://alirezaghasri.github.io/blackhole-sim/)**
-*(Replace `blackhole-sim` with your exact repository name if different.)*
 
-![Black Hole Ray Tracer Preview](preview.png)
+
+![Black Hole Ray Tracer Preview](capture.png)
 
 ---
 
